@@ -1,0 +1,3 @@
+import { NextResponse } from 'next/server';import { connectDB } from '@/lib/db';import Coupon from '@/models/Coupon';
+export async function GET(){try{await connectDB(); if(!process.env.MONGODB_URI) return NextResponse.json([{code:'DAISY50',type:'flat',value:50,minOrder:499,active:true}]); return NextResponse.json(await Coupon.find().sort({createdAt:-1}))}catch(e){return NextResponse.json({error:e.message},{status:500})}}
+export async function POST(req){try{await connectDB(); const body=await req.json(); if(!process.env.MONGODB_URI) return NextResponse.json({...body,_id:Date.now()}); return NextResponse.json(await Coupon.create(body))}catch(e){return NextResponse.json({error:e.message},{status:500})}}

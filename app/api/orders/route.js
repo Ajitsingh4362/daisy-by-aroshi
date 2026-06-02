@@ -1,0 +1,3 @@
+import { NextResponse } from 'next/server';import { connectDB } from '@/lib/db';import Order from '@/models/Order';
+export async function GET(){try{await connectDB(); if(!process.env.MONGODB_URI) return NextResponse.json([]); return NextResponse.json(await Order.find().sort({createdAt:-1}))}catch(e){return NextResponse.json({error:e.message},{status:500})}}
+export async function POST(req){try{await connectDB(); const body=await req.json(); if(!process.env.MONGODB_URI) return NextResponse.json({...body,_id:Date.now().toString(),createdAt:new Date()}); const doc=await Order.create(body); return NextResponse.json(doc)}catch(e){return NextResponse.json({error:e.message},{status:500})}}

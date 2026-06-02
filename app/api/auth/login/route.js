@@ -1,0 +1,2 @@
+import { NextResponse } from 'next/server';import { createToken } from '@/lib/auth';
+export async function POST(req){const {email,password}=await req.json();if(email===(process.env.ADMIN_EMAIL||'admin@daisy.com')&&password===(process.env.ADMIN_PASSWORD||'admin123')){const res=NextResponse.json({ok:true});res.cookies.set('admin_token',createToken({role:'admin',email}),{httpOnly:true,path:'/'});return res}return NextResponse.json({error:'Invalid login'},{status:401})}

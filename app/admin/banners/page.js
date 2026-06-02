@@ -1,0 +1,2 @@
+import AdminShell from '@/components/AdminShell';import { heroSlides } from '@/data/seed';
+export default function Banners(){return <AdminShell title="Banners"><h1>Hero Banner Management</h1><div className="admin-card"><p>Hero slider currently auto changes every 3 seconds. Upload new premium jewellery banners from this module after Cloudinary env setup.</p><div className="banner-list">{heroSlides.map(s=><div key={s.title}><img src={s.image}/><h3>{s.title}</h3><button>Edit Banner</button></div>)}</div></div></AdminShell>}

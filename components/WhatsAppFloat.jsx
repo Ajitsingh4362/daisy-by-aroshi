@@ -1,0 +1,1 @@
+export default function WhatsAppFloat(){const num=process.env.NEXT_PUBLIC_WHATSAPP_NUMBER||'917255049328';return <a className="whatsapp-float" href={`https://wa.me/${num}?text=Hi Daisy by Aarohi, I want to place an order.`} target="_blank">✤</a>}
